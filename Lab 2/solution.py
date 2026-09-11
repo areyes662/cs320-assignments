@@ -14,6 +14,7 @@ def path(root, position):
     return traveled
 
 def restore_after_insert(current_node):
+    # Move a newly inserted value upward until heap order is restored
     while current_node.parent is not None:
         parent_node = current_node.parent
 
@@ -28,3 +29,26 @@ def restore_after_insert(current_node):
         parent_node.value = temporary_value
 
         current_node = parent_node
+
+def insert(h, value):
+    #Insert value into the min heap rooted at h
+    if h.is_empty():
+        h.value = value
+        h.weight = 1
+        return
+
+    next_position = h.weight + 1
+    parent_path = _path_to_position(h, next_position // 2)
+    parent = parent_path[-1]
+
+    new_node = BinaryTreeWeighted(value)
+
+    if parent.left is None:
+        parent.add_left(new_node)
+    else:
+        parent.add_right(new_node)
+
+    for node in parent_path:
+        node.weight += 1
+
+    _restore_after_insert(new_node)
