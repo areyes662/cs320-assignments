@@ -52,3 +52,17 @@ def insert(h, value):
         node.weight += 1
 
     _restore_after_insert(new_node)
+
+def _restore_after_extract(node):
+    #Move the value downward until heap order is restored
+    while node.left is not None:
+        child = node.left
+
+        if node.right is not None and node.right.value < child.value:
+            child = node.right
+
+        if node.value <= child.value:
+            return
+
+        node.value, child.value = child.value, node.value
+        node = child
