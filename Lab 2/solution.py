@@ -66,3 +66,32 @@ def _restore_after_extract(node):
 
         node.value, child.value = child.value, node.value
         node = child
+
+def extract(h):
+    #Remove and return the smallest value in the min heap
+    if h.is_empty():
+        raise IndexError("Cannot extract from an empty heap")
+
+    minimum = h.value
+
+    if h.weight == 1:
+        h.make_empty()
+        return minimum
+
+    last_path = path(h, h.weight)
+    last = last_path[-1]
+    parent = last.parent
+
+    h.value = last.value
+
+    if parent.left is last:
+        parent.left = None
+    else:
+        parent.right = None
+
+    for node in last_path[:-1]:
+        node.weight -= 1
+
+    _restore_after_extract(h)
+
+    return minimum
