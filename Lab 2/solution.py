@@ -1,3 +1,5 @@
+from binary_tree_weighted import BinaryTreeWeighted
+
 def path(root, position):
     # Return the nodes encountered while traveling to a position in the tree
     current = root
