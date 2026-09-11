@@ -38,7 +38,7 @@ def insert(h, value):
         return
 
     next_position = h.weight + 1
-    parent_path = _path_to_position(h, next_position // 2)
+    parent_path = path(h, next_position // 2)
     parent = parent_path[-1]
 
     new_node = BinaryTreeWeighted(value)
@@ -51,7 +51,7 @@ def insert(h, value):
     for node in parent_path:
         node.weight += 1
 
-    _restore_after_insert(new_node)
+    restore_after_insert(new_node)
 
 def _restore_after_extract(node):
     #Move the value downward until heap order is restored
