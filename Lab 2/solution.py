@@ -242,7 +242,7 @@ def restore_after_extract(node):
 def extract(h):
     #Remove and return the smallest value in the min heap
     if h.is_empty():
-        raise IndexError("Cannot extract from an empty heap")
+        raise ValueError("Cannot extract from an empty heap")
 
     minimum = h.value
 
