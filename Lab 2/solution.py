@@ -161,7 +161,10 @@ class BinaryTreeWeighted(Container):
 
     def make_empty(self):
         self.value = BinaryTreeWeighted.__emptyflag
-    #End of BinaryTreeWeighted
+    
+    
+# End of BinaryTreeWeighted
+
 
 def path(root, position):
     # Return the nodes encountered while traveling to a position in the tree
@@ -177,6 +180,7 @@ def path(root, position):
         traveled.append(current)
 
     return traveled
+
 
 def restore_after_insert(current_node):
     # Move a newly inserted value upward until heap order is restored
@@ -195,8 +199,9 @@ def restore_after_insert(current_node):
 
         current_node = parent_node
 
+
 def insert(h, value):
-    #Insert value into the min heap rooted at h
+    # Insert value into the min heap rooted at h
     if h.is_empty():
         h.value = value
         h.weight = 1
@@ -225,8 +230,9 @@ def insert(h, value):
 
     restore_after_insert(new_node)
 
+
 def restore_after_extract(node):
-    #Move the value downward until heap order is restored
+    # Move the value downward until heap order is restored
     while node.left is not None:
         child = node.left
 
@@ -239,8 +245,9 @@ def restore_after_extract(node):
         node.value, child.value = child.value, node.value
         node = child
 
+
 def extract(h):
-    #Remove and return the smallest value in the min heap
+    # Remove and return the smallest value in the min heap
     if h.is_empty():
         raise ValueError("Cannot extract from an empty heap")
 
@@ -267,3 +274,4 @@ def extract(h):
     restore_after_extract(h)
 
     return minimum
+
