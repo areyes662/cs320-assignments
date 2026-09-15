@@ -55,7 +55,7 @@ def insert(h, value):
 
     restore_after_insert(new_node)
 
-def _restore_after_extract(node):
+def restore_after_extract(node):
     #Move the value downward until heap order is restored
     while node.left is not None:
         child = node.left
@@ -94,6 +94,6 @@ def extract(h):
     for node in last_path[:-1]:
         node.weight -= 1
 
-    _restore_after_extract(h)
+    restore_after_extract(h)
 
     return minimum
