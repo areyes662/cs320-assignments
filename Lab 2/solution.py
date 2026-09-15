@@ -202,6 +202,13 @@ def insert(h, value):
         h.weight = 1
         return
 
+    try:
+        value < h.value
+    except Exception as error:
+        raise ValueError(
+            "Inserted value must be comparable with existing values"
+        ) from error
+
     next_position = h.weight + 1
     parent_path = path(h, next_position // 2)
     parent = parent_path[-1]
