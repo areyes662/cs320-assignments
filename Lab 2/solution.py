@@ -274,4 +274,3 @@ def extract(h):
     restore_after_extract(h)
 
     return minimum
-
