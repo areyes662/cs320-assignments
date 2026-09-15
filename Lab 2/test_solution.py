@@ -1,11 +1,11 @@
 import unittest
 
 from solution import (
+    BinaryTreeWeighted,
     extract,
     insert,
     path,
 )
-from binary_tree_weighted import BinaryTreeWeighted
 from solution import extract, insert, path
 
 
