@@ -26,3 +26,27 @@ def insert(h, value):
 
     except Exception as error:
         raise Exception("heap_error") from error
+
+
+def move_down(heap, position):
+    # Move a replacement root downward to restore heap order.
+    while True:
+        left = (2 * position) + 1
+        right = (2 * position) + 2
+
+        if left >= len(heap):
+            break
+
+        larger_child = left
+
+        if right < len(heap) and heap[right] > heap[left]:
+            larger_child = right
+
+        if not heap[larger_child] > heap[position]:
+            break
+
+        temporary = heap[position]
+        heap[position] = heap[larger_child]
+        heap[larger_child] = temporary
+
+        position = larger_child
