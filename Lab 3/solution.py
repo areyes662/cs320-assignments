@@ -14,6 +14,7 @@ def move_up(heap, position):
 
 
 def insert(h, value):
+    # Add a value to the heap and move it to its correct position
     if value is None:
         raise ValueError("null_key")
 
@@ -29,7 +30,7 @@ def insert(h, value):
 
 
 def move_down(heap, position):
-    # Move a replacement root downward to restore heap order.
+    # Move a value downward until the max-heap order is restored
     while True:
         left = (2 * position) + 1
         right = (2 * position) + 2
@@ -53,6 +54,7 @@ def move_down(heap, position):
 
 
 def extract(h):
+    # Remove and return the largest value stored at the heap's root
     try:
         empty = len(h) == 0
     except Exception as error:
