@@ -12,3 +12,17 @@ def move_up(heap, position):
 
         position = parent
 
+
+def insert(h, value):
+    if value is None:
+        raise ValueError("null_key")
+
+    try:
+        if len(h) > 0:
+            value > h[0]
+
+        h.append(value)
+        move_up(h, len(h) - 1)
+
+    except Exception as error:
+        raise Exception("heap_error") from error
