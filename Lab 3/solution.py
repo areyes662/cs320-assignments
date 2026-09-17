@@ -50,3 +50,26 @@ def move_down(heap, position):
         heap[larger_child] = temporary
 
         position = larger_child
+
+
+def extract(h):
+    try:
+        empty = len(h) == 0
+    except Exception as error:
+        raise Exception("heap_error") from error
+
+    if empty:
+        raise ValueError("empty_heap")
+
+    try:
+        maximum = h[0]
+        final_value = h.pop()
+
+        if len(h) > 0:
+            h[0] = final_value
+            move_down(h, 0)
+
+        return maximum
+
+    except Exception as error:
+        raise Exception("heap_error") from error
