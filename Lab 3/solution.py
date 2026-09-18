@@ -15,10 +15,11 @@ def move_up(heap, position):
 
 def insert(h, value):
     # Add a value to the heap and move it to its correct position
-    if value is None:
-        raise ValueError("null key")
     if h is None:
         raise ValueError("no heap")
+        
+    if value is None:
+        raise ValueError("null key")
 
     try:
         if len(h) > 0:
@@ -57,11 +58,12 @@ def move_down(heap, position):
 
 def extract(h):
     # Remove and return the largest value stored at the heap's root
+    if h is None:
+        raise ValueError("no heap")
 
     if len(h) == 0:
         raise ValueError("empty heap")
-    if h is None:
-        raise ValueError("no heap")
+
 
     try:
         maximum = h[0]
