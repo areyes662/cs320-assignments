@@ -1,3 +1,5 @@
+from collections import deque
+
 def longest_path(torus):
     # Return a longest increasing path through the torus
     if torus is None:
@@ -42,6 +44,48 @@ def longest_path(torus):
 
                 if neighbor_value < current_value:
                     incoming[row][column] += 1
+
+    frontier = deque()
+
+    for row in range(row_count):
+        for column in range(column_count):
+            if incoming[row][column] == 0:
+                frontier.append((row, column))
+
+    best_end = None
+    best_length = 1
+
+    while frontier:
+        row, column = frontier.popleft()
+
+        if route_length[row][column] > best_length:
+            best_length = route_length[row][column]
+            best_end = (row, column)
+
+        neighbors = _neighbors(
+            row,
+            column,
+            row_count,
+            column_count,
+        )
+
+        for next_row, next_column in neighbors:
+            current_value = torus[row][column]
+            next_value = torus[next_row][next_column]
+
+            if next_value <= current_value:
+                continue
+
+            new_length = route_length[row][column] + 1
+
+            if new_length > route_length[next_row][next_column]:
+                route_length[next_row][next_column] = new_length
+                predecessor[next_row][next_column] = (row, column)
+
+            incoming[next_row][next_column] -= 1
+
+            if incoming[next_row][next_column] == 0:
+                frontier.append((next_row, next_column))
 
     return []
 
