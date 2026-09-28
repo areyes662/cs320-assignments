@@ -12,6 +12,37 @@ def longest_path(torus):
     if row_count == 0 or column_count == 0:
         raise ValueError("bad_torus")
 
+    incoming = [
+        [0 for _ in range(column_count)]
+        for _ in range(row_count)
+    ]
+
+    route_length = [
+        [1 for _ in range(column_count)]
+        for _ in range(row_count)
+    ]
+
+    predecessor = [
+        [None for _ in range(column_count)]
+        for _ in range(row_count)
+    ]
+
+    for row in range(row_count):
+        for column in range(column_count):
+            neighbors = _neighbors(
+                row,
+                column,
+                row_count,
+                column_count,
+            )
+
+            for next_row, next_column in neighbors:
+                current_value = torus[row][column]
+                neighbor_value = torus[next_row][next_column]
+
+                if neighbor_value < current_value:
+                    incoming[row][column] += 1
+
     return []
 
 
