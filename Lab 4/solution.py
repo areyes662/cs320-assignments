@@ -87,7 +87,20 @@ def longest_path(torus):
             if incoming[next_row][next_column] == 0:
                 frontier.append((next_row, next_column))
 
-    return []
+    if best_end is None:
+        return []
+
+    trail = []
+    current = best_end
+
+    while current is not None:
+        trail.append(current)
+
+        row, column = current
+        current = predecessor[row][column]
+
+    trail.reverse()
+    return trail
 
 
 def _neighbors(row, column, row_count, column_count):
