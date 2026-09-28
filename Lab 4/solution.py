@@ -13,3 +13,16 @@ def longest_path(torus):
         raise ValueError("bad_torus")
 
     return []
+
+
+def _neighbors(row, column, row_count, column_count):
+    #Return the distinct neighbors of a position in the torus
+    nearby = {
+        ((row - 1) % row_count, column),
+        ((row + 1) % row_count, column),
+        (row, (column - 1) % column_count),
+        (row, (column + 1) % column_count),
+    }
+
+    nearby.discard((row, column))
+    return nearby
