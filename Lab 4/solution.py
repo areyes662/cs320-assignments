@@ -4,16 +4,16 @@ from collections import deque
 def longest_path(torus):
     # Return a longest increasing path through the torus
     if torus is None:
-        raise ValueError("bad_torus")
+        raise ValueError("bad torus")
 
     try:
         row_count = len(torus)
         column_count = len(torus[0]) if row_count else 0
     except (TypeError, IndexError) as error:
-        raise ValueError("bad_torus") from error
+        raise ValueError("bad torus") from error
 
     if row_count == 0 or column_count == 0:
-        raise ValueError("bad_torus")
+        raise ValueError("bad torus")
 
     incoming = [
         [0 for _ in range(column_count)]
