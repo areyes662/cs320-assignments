@@ -1,5 +1,6 @@
 from collections import deque
 
+
 def longest_path(torus):
     # Return a longest increasing path through the torus
     if torus is None:
@@ -104,7 +105,7 @@ def longest_path(torus):
 
 
 def _neighbors(row, column, row_count, column_count):
-    #Return the distinct neighbors of a position in the torus
+    # Return the distinct neighbors of a position in the torus
     nearby = {
         ((row - 1) % row_count, column),
         ((row + 1) % row_count, column),
