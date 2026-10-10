@@ -19,3 +19,16 @@ class Trie:
     def __init__(self, is_word):
         self._is_word = is_word
         self._children = {} # children are a dictionary
+    
+    def follow(self, text, keep_path=False):
+        current = self
+        route = []
+
+        for letter in text:
+            if letter not in current._children:
+                return (None, route) if keep_path else None
+
+            route.append((current, letter))
+            current = current._children[letter]
+
+        return (current, route) if keep_path else current
