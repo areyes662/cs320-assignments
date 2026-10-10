@@ -32,3 +32,17 @@ class Trie:
             current = current._children[letter]
 
         return (current, route) if keep_path else current
+
+    def add(self, key):
+        self._check_key(key)
+        current = self
+
+        for letter in key:
+            current = current._children.setdefault(letter, Trie())
+
+        if current._is_word:
+            return False
+
+        current._is_word = True
+        return True
+
