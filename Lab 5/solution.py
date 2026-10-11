@@ -54,3 +54,22 @@ class Trie:
 
         return added
 
+    def remove(self, key):
+        self._check_key(key)
+        node, route = self._follow(key, keep_path=True)
+
+        if node is None or not node._is_word:
+            return False
+
+        node._is_word = False
+
+        for parent, letter in reversed(route):
+            child = parent._children[letter]
+
+            if child._is_word or child._children:
+                break
+
+            del parent._children[letter]
+
+        return True
+

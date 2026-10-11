@@ -51,3 +51,34 @@ class TestTrie(unittest.TestCase):
     def test_add_keys_invalid_key(self):
         with self.assertRaises(ValueError):
             self.trie.add_keys(("fork", None))
+
+    # Tests remove()
+    def test_remove_existing_word(self):
+        self.trie.add("fork")
+        self.assertTrue(self.trie.remove("fork"))
+        self.assertNotIn("fork", self.trie)
+
+    def test_remove_missing_word(self):
+        self.assertFalse(self.trie.remove("fork"))
+
+    def test_remove_word_keep_children(self):
+        self.trie.add_keys(("for", "fork", "form"))
+        self.assertTrue(self.trie.remove("for"))
+        self.assertNotIn("for", self.trie)
+        self.assertIn("fork", self.trie)
+        self.assertIn("form", self.trie)
+
+    def test_remove_word_keep_prefix(self):
+        self.trie.add_keys(("for", "fork"))
+        self.assertTrue(self.trie.remove("fork"))
+        self.assertIn("for", self.trie)
+
+    def test_remove_same_word_twice(self):
+        self.trie.add("fork")
+        self.assertTrue(self.trie.remove("fork"))
+        self.assertFalse(self.trie.remove("fork"))
+
+    def test_remove_invalid_keys(self):
+        for key in (None, ""):
+            with self.assertRaises(ValueError):
+                self.trie.remove(key)
