@@ -46,3 +46,11 @@ class Trie:
         current._is_word = True
         return True
 
+    def add_keys(self, tuple_of_keys):
+        added = 0
+
+        for key in tuple_of_keys:
+            added += self.add(key)
+
+        return added
+
