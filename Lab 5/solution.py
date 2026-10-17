@@ -73,3 +73,32 @@ class Trie:
 
         return True
 
+    def __contains__(self, key):
+        self._check_key(key)
+        node = self._follow(key)
+        return node is not None and node._is_word
+
+    def partial(self, prefix):
+        if prefix is None:
+            return []
+
+        start = self._follow(prefix)
+
+        if start is None:
+            return []
+
+        matches = []
+        pending = [(start, prefix)]
+
+        while pending:
+            node, word = pending.pop()
+
+            if node._is_word:
+                matches.append(word)
+
+            for letter, child in reversed(
+                list(node._children.items())
+            ):
+                pending.append((child, word + letter))
+
+        return matches

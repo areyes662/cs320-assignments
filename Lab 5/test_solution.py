@@ -82,3 +82,22 @@ class TestTrie(unittest.TestCase):
         for key in (None, ""):
             with self.assertRaises(ValueError):
                 self.trie.remove(key)
+
+    # Tests __contains__()
+    def test_contains_existing_word(self):
+        self.trie.add("fork")
+        self.assertTrue("fork" in self.trie)
+
+    def test_contains_missing_word(self):
+        self.assertFalse("fork" in self.trie)
+
+    def test_contains_prefix_not_word(self):
+        self.trie.add("fork")
+        self.assertFalse("for" in self.trie)
+
+    def test_contains_invalid_keys(self):
+        for key in (None, ""):
+            with self.assertRaises(ValueError):
+                self.trie.__contains__(key)
+
+
