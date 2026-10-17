@@ -16,11 +16,11 @@ class Trie:
     # Any arguments you add to __init__() must follow the ones
     # defined below and have a default value.
 
-    def __init__(self, is_word):
+    def __init__(self, is_word = False):
         self._is_word = is_word
         self._children = {} # children are a dictionary
     
-    def follow(self, text, keep_path=False):
+    def _follow(self, text, keep_path=False):
         current = self
         route = []
 
@@ -102,3 +102,8 @@ class Trie:
                 pending.append((child, word + letter))
 
         return matches
+
+    @staticmethod
+    def _check_key(key):
+        if key is None or key == "":
+            raise ValueError("Invalid key")
