@@ -26,3 +26,43 @@ def bellman_ford(graph, start, remote):
 
     return outward, homeward
 
+
+def find_path(vertices, edges, source, destination):
+    distance = {vertex: float("inf") for vertex in vertices}
+    previous = {}
+
+    distance[source] = 0
+
+    for _ in range(len(vertices) - 1):
+        changed = False
+
+        for edge in edges:
+            first, second = edge.ends()
+            weight = edge.get_value()
+
+            if distance[first] + weight < distance[second]:
+                distance[second] = distance[first] + weight
+                previous[second] = (first, edge)
+                changed = True
+
+            if distance[second] + weight < distance[first]:
+                distance[first] = distance[second] + weight
+                previous[first] = (second, edge)
+                changed = True
+
+        if not changed:
+            break
+
+    if distance[destination] == float("inf"):
+        return None
+
+    path = []
+    current = destination
+
+    while current != source:
+        parent, edge = previous[current]
+        path.append(edge)
+        current = parent
+
+    path.reverse()
+    return path
