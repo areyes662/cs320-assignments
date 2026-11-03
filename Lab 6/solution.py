@@ -50,4 +50,3 @@ if __name__ == "__main__":
     print(select_k_sorted(numbers, 4))
     print(select_k_sorted(numbers, 7))
     print(numbers)
-
