@@ -23,3 +23,7 @@ def _choose_split(depot, cities, distances):
             best_split = split
 
     return _make_path(depot, cities, best_split)
+
+def _pick_parent(population, distances):
+    choices = random.sample(population, min(3, len(population)))
+    return min(choices, key=lambda path: cost(path, distances))
