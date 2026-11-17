@@ -43,3 +43,25 @@ def _crossover(first, second, distances):
             child[i] = next(next_city)
 
     return _choose_split(depot, child, distances)
+
+def _mutate(path, distances):
+    depot, cities, split = _unpack(path)
+    change = random.randrange(4)
+
+    if change == 0:
+        i, j = random.sample(range(len(cities)), 2)
+        cities[i], cities[j] = cities[j], cities[i]
+
+    elif change == 1:
+        i, j = sorted(random.sample(range(len(cities)), 2))
+        cities[i:j + 1] = reversed(cities[i:j + 1])
+
+    elif change == 2:
+        city = cities.pop(random.randrange(len(cities)))
+        cities.insert(random.randrange(len(cities) + 1), city)
+
+    else:
+        split = max(1, min(len(cities) - 1, split + random.choice([-1, 1])))
+        return _make_path(depot, cities, split)
+
+    return _choose_split(depot, cities, distances)
