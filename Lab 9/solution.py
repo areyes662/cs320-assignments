@@ -65,3 +65,22 @@ def _mutate(path, distances):
         return _make_path(depot, cities, split)
 
     return _choose_split(depot, cities, distances)
+
+def _small_improvement(path, distances):
+    depot, cities, _ = _unpack(path)
+    current = cost(path, distances)
+
+    if len(cities) < 3:
+        return path
+
+    for _ in range(min(8, len(cities))):
+        start = random.randrange(len(cities) - 1)
+        end = min(len(cities), start + random.randint(2, 5))
+        candidate_cities = cities[:]
+        candidate_cities[start:end] = reversed(candidate_cities[start:end])
+        candidate = _choose_split(depot, candidate_cities, distances)
+
+        if cost(candidate, distances) < current:
+            return candidate
+
+    return path
