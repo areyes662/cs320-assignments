@@ -8,8 +8,10 @@ def _unpack(path):
     cities = list(path[1:middle]) + list(path[middle + 1:-1])
     return depot, cities, middle - 1
 
+
 def _make_path(depot, cities, split):
     return tuple([depot] + cities[:split] + [depot] + cities[split:] + [depot])
+
 
 def _choose_split(depot, cities, distances):
     best_split = 1
@@ -24,9 +26,11 @@ def _choose_split(depot, cities, distances):
 
     return _make_path(depot, cities, best_split)
 
+
 def _pick_parent(population, distances):
     choices = random.sample(population, min(3, len(population)))
     return min(choices, key=lambda path: cost(path, distances))
+
 
 def _crossover(first, second, distances):
     depot, a, _ = _unpack(first)
@@ -43,6 +47,7 @@ def _crossover(first, second, distances):
             child[i] = next(next_city)
 
     return _choose_split(depot, child, distances)
+
 
 def _mutate(path, distances):
     depot, cities, split = _unpack(path)
@@ -66,6 +71,7 @@ def _mutate(path, distances):
 
     return _choose_split(depot, cities, distances)
 
+
 def _small_improvement(path, distances):
     depot, cities, _ = _unpack(path)
     current = cost(path, distances)
@@ -84,6 +90,7 @@ def _small_improvement(path, distances):
             return candidate
 
     return path
+
 
 def ga_tsp2(initial_population, distances, generations):
     if initial_population is None or distances is None or generations is None:
