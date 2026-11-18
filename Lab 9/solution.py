@@ -84,3 +84,49 @@ def _small_improvement(path, distances):
             return candidate
 
     return path
+
+def ga_tsp2(initial_population, distances, generations):
+    if initial_population is None or distances is None or generations is None:
+        raise ValueError('Invalid_argument')
+
+    if generations <= 0:
+        raise ValueError('Invalid_argument')
+
+    population = list(initial_population)
+
+    if not population:
+        return None
+
+    size = len(population)
+    best = min(population, key=lambda path: cost(path, distances))
+
+    for generation in range(generations):
+        population.sort(key=lambda path: cost(path, distances))
+
+        if cost(population[0], distances) < cost(best, distances):
+            best = population[0]
+
+        survivors = max(1, size // 8)
+        next_population = population[:survivors]
+
+        while len(next_population) < size:
+            parent1 = _pick_parent(population, distances)
+            parent2 = _pick_parent(population, distances)
+
+            if random.random() < 0.85:
+                child = _crossover(parent1, parent2, distances)
+            else:
+                child = parent1
+
+            if random.random() < 0.35:
+                child = _mutate(child, distances)
+
+            if random.random() < 0.12:
+                child = _small_improvement(child, distances)
+
+            next_population.append(child)
+
+        population = next_population
+
+    final_best = min(population, key=lambda path: cost(path, distances))
+    return min((best, final_best), key=lambda path: cost(path, distances))
